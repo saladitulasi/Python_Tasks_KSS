@@ -1,0 +1,11 @@
+=====================================================================
+PIXELS & RATINGS - IGN EXECUTIVE SUMMARY REPORT
+=====================================================================
+Total Games Analyzed   : 18625
+Overall Mean Score     : 6.95 / 10
+Highest-Rated Year     : 1970 (Avg Score: 8.50)
+Top Platform (>7.0)    : PC (1968 games)
+Most Popular Genre     : Action (3833 games)
+Excellent Games (>=9)  : 1859
+Editor's Choice Awards : 3517
+=====================================================================
