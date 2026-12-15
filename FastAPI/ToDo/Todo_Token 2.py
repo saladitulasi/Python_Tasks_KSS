@@ -32,7 +32,7 @@ pip install fastapi uvicorn python-jose
 # ============================================================
 
 from fastapi import FastAPI, HTTPException, Depends
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.security import OAuth2PasswordBearer
 from pydantic import BaseModel
 from jose import JWTError, jwt
 from datetime import datetime, timedelta
@@ -207,37 +207,11 @@ Example Header:
 Authorization: Bearer eyJhbGc...
 '''
 
-oauth2_scheme = HTTPBearer()
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 
 # ------------------------------------------------------------
 
-def verify_token(
-    credentials: HTTPAuthorizationCredentials = Depends(oauth2_scheme)
-):
-    token = credentials.credentials
-
-    try:
-        payload = jwt.decode(
-            token,
-            SECRET_KEY,
-            algorithms=[ALGORITHM]
-        )
-
-        username = payload.get("sub")
-
-        if username is None:
-            raise HTTPException(
-                status_code=401,
-                detail="Invalid token"
-            )
-
-        return username
-
-    except JWTError:
-        raise HTTPException(
-            status_code=401,
-            detail="Token expired or invalid"
-        )
+def verify_token(token: str = Depends(oauth2_scheme)):
 
     '''
     This function validates token.
