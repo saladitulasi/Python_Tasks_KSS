@@ -1,0 +1,44 @@
+1. What is CRUD in FastAPI?
+CRUD stands for Create, Read, Update and Delete. These are the four basic operations used to manage
+data in an application.
+
+2. Why do we use the POST method for inserting data?
+POST is used to send new data from the client to the server and create a new record. In the Student
+Management System, POST /students adds a student.
+
+3. Difference between PUT and PATCH
+PUT: Usually replaces or updates the complete resource.
+PATCH: Updates only the selected fields of a resource.
+
+4. What is the path parameter?
+A path parameter is a value included in the URL path and used to identify a particular resource. Example:
+in /students/5, 5 is the student ID.
+
+5. What is the request body in FastAPI?
+The request body is the data sent by the client to the API, commonly in JSON format. For example, a
+POST request can send a student's name, age, course and marks in its body.
+
+6. Why do we use Pydantic models?
+Pydantic models define the expected structure and data types of input data. FastAPI uses them for
+automatic validation and clear API documentation.
+
+7. What status code is returned for successful deletion?
+If the DELETE endpoint returns a normal response, FastAPI commonly sends 200 OK by default. A
+successful deletion with no response body can use 204 No Content.
+
+8. How can we check whether a student exists before updating?
+Search the student list using the given ID. If a matching ID is found, update that student's details. If no
+match is found, return a 404 Not Found error.
+
+9. What happens if duplicate IDs are inserted?
+Duplicate IDs can make it unclear which student should be retrieved, updated or deleted. Check whether
+the ID already exists before adding a student, and reject duplicates.
+
+10. How does FastAPI automatically generate Swagger UI?
+FastAPI reads the API routes, HTTP methods, parameters and Pydantic models to generate an OpenAPI
+schema. Swagger UI uses this schema to display interactive API documentation at /docs.
+
+Useful Swagger UI URL
+http://127.0.0.1:8000/docs
+Note: The Student Management System in this exercise stores records in a Python list, so the data is
+temporary and is not saved permanently after the application stops
