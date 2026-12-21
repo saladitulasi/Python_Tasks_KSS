@@ -15,7 +15,7 @@ app = FastAPI()
 # ------------------------------------------------------------
 # 🌐 MongoDB Atlas Connection
 # ------------------------------------------------------------
-MONGO_URL ="mongodb+srv://saladitulasi329_db_user:<db_password>@cluster0.o9wojzg.mongodb.net/"
+MONGO_URL ="mongodb+srv://saladitulasi329_db_user:Tulasi2003@cluster0.o9wojzg.mongodb.net/"
 # MONGO_URL = "mongodb+srv://admin:admin123@cluster0.xxxxx.mongodb.net/todo_db?retryWrites=true&w=majority"
 '''
 mongodb+srv://username:password@clustername.xxxxx.mongodb.net/todo_db?retryWrites=true&w=majority
