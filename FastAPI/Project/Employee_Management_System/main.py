@@ -20,7 +20,7 @@ from sqlalchemy.orm import (
 # 1. DATABASE SETUP
 # ------------------------------------------------------------
 # For SQLite instead, use: "sqlite:///./employee.db"
-DATABASE_URL = "mysql+pymysql://root:Tulasi@localhost:3306/employee_db"
+DATABASE_URL = "mysql+pymysql://root:Tulasi2003@localhost:3306/employee_db"
 
 engine = create_engine(
     DATABASE_URL,

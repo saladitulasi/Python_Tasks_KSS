@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-background"></div>
+  <div class="glass-container">
+    <header>
+      <h1>Student Manager</h1>
+      <p>Add, update and track your students</p>
+    </header>
+    <main>
+      <form id="student-form" class="input-panel">
+        <div class="input-wrapper"><input id="name" placeholder="Student name" maxlength="100" required></div>
+        <div class="input-wrapper"><input id="email" type="email" placeholder="Email" maxlength="150" required></div>
+        <div class="input-wrapper"><input id="course" placeholder="Course" maxlength="100" required></div>
+        <button class="add-btn">Add student</button>
+      </form>
+      <p id="message" role="alert"></p>
+      <div class="filter-panel">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Studying</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <div class="tasks-wrapper">
+        <ul id="list"></ul>
+        <div id="empty" class="empty-state" hidden><p>No students to show</p></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal" class="modal-overlay">
+    <form id="edit-form" class="modal-content">
+      <h2>Edit student</h2>
+      <input id="edit-name" placeholder="Student name" maxlength="100" required>
+      <input id="edit-email" type="email" placeholder="Email" maxlength="150" required>
+      <input id="edit-course" placeholder="Course" maxlength="100" required>
+      <div class="modal-actions">
+        <button type="button" id="cancel" class="cancel-btn">Cancel</button>
+        <button class="save-btn">Save changes</button>
+      </div>
+    </form>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

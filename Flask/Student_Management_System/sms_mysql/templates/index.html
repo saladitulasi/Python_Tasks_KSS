@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student register</title>
+<style>
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; background:#eef2f6; color:#17263a; }
+  main { max-width:860px; margin:auto; padding:24px 16px; }
+  h1 { font-family:Georgia,serif; border-bottom:3px double #1f4e8c; padding-bottom:8px; }
+  form { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  input, button { font:inherit; padding:8px 10px; border:1px solid #9fb0c3; border-radius:4px; }
+  input { flex:1 1 140px; min-width:0; }
+  button { background:#1f4e8c; color:#fff; border-color:#1f4e8c; cursor:pointer; }
+  button.plain { background:#fff; color:#1f4e8c; }
+  .scroll { overflow-x:auto; background:#fff; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:10px; border-bottom:1px solid #d5dee8; }
+  td button { margin-right:6px; padding:4px 10px; }
+  #status { min-height:1.4em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Student register</h1>
+  <form id="form">
+    <input id="name" placeholder="Name" maxlength="255" required>
+    <input id="age" type="number" min="1" max="120" placeholder="Age" required>
+    <input id="course" placeholder="Course" maxlength="255" required>
+    <input id="marks" type="number" min="0" max="100" step="0.01" placeholder="Marks" required>
+    <button id="save">Add student</button>
+    <button type="button" id="cancel" class="plain" hidden>Cancel</button>
+  </form>
+  <p id="status" role="status"></p>
+  <input id="search" placeholder="Search by name or course" aria-label="Search">
+  <div class="scroll">
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Course</th><th>Marks</th><th>Actions</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+<script>
+const API = "http://127.0.0.1:8000/students";
+const $ = id => document.getElementById(id);
+const fields = ["name", "age", "course", "marks"];
+let students = [], editId = null;
+
+async function call(url, options) {
+  const res = await fetch(url, options);
+  if (!res.ok) throw new Error("Request failed (" + res.status + ")");
+  return res.json();
+}
+
+async function load() {
+  try {
+    students = (await call(API)).students;
+    render();
+  } catch (e) {
+    $("status").textContent = "Could not load students. Check that the API is running on port 8000.";
+  }
+}
+
+function render() {
+  const q = $("search").value.toLowerCase();
+  $("rows").replaceChildren();
+  students
+    .filter(s => (s.name + " " + s.course).toLowerCase().includes(q))
+    .forEach(s => {
+      const tr = document.createElement("tr");
+      [s.id, ...fields.map(f => s[f])].forEach(v => tr.insertCell().textContent = v);
+      const cell = tr.insertCell();
+      [["Edit", () => edit(s)], ["Delete", () => remove(s)]].forEach(([label, action]) => {
+        const b = document.createElement("button");
+        b.textContent = label;
+        b.className = "plain";
+        b.onclick = action;
+        cell.append(b);
+      });
+      $("rows").append(tr);
+    });
+}
+
+function edit(s) {
+  editId = s.id;
+  fields.forEach(f => $(f).value = s[f]);
+  $("save").textContent = "Save changes";
+  $("cancel").hidden = false;
+  $("name").focus();
+}
+
+function reset() {
+  editId = null;
+  $("form").reset();
+  $("save").textContent = "Add student";
+  $("cancel").hidden = true;
+}
+
+async function remove(s) {
+  if (!confirm("Delete " + s.name + "?")) return;
+  try {
+    const result = await call(API + "/" + s.id, { method: "DELETE" });
+    $("status").textContent = result.message;
+    if (editId === s.id) reset();
+    load();
+  } catch (e) { $("status").textContent = e.message; }
+}
+
+$("form").onsubmit = async event => {
+  event.preventDefault();
+  const body = {
+    name: $("name").value.trim(),
+    age: Number($("age").value),
+    course: $("course").value.trim(),
+    marks: Number($("marks").value)
+  };
+  try {
+    const result = await call(editId ? API + "/" + editId : API, {
+      method: editId ? "PUT" : "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    $("status").textContent = result.message;
+    reset();
+    load();
+  } catch (e) { $("status").textContent = e.message; }
+};
+
+$("cancel").onclick = reset;
+$("search").oninput = render;
+load();
+</script>
+</body>
+</html>
