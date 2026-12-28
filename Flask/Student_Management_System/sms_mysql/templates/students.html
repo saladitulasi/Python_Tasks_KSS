@@ -1,36 +1,37 @@
 {% extends "base.html" %}
 {% block title %}Students{% endblock %}
 {% block content %}
+<h1>Students</h1>
 <div class="toolbar">
-  <h1>Students</h1>
-  <input type="search" id="search" placeholder="Search by name" aria-label="Search by name">
-  <button class="btn" id="addBtn">Add student</button>
+  <input id="search" type="search" maxlength="100" placeholder="Search by name" aria-label="Search students by name">
+  <button id="add" class="btn" type="button">Add student</button>
 </div>
 <p id="status" role="status"></p>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Name</th><th>Email</th><th>Age</th><th>Gender</th><th>Department</th><th>Class</th><th>Languages</th><th>Actions</th></tr></thead>
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Age</th><th>Gender</th><th>Department</th><th>Class</th><th>Languages</th><th>Actions</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
 </div>
 
-<!-- One modal is used for both Add and Edit -->
-<dialog id="modal">
-  <form id="form">
-    <h2 id="modalTitle">Add student</h2>
-    <label>First name <input name="first_name" required maxlength="50"></label>
-    <label>Last name <input name="last_name" required maxlength="50"></label>
-    <label class="wide">Email <input name="email" type="email" required maxlength="120"></label>
-    <label>Age <input name="age" type="number" min="15" max="80" required></label>
-    <label>Gender <select name="gender" required><option value="">Choose</option><option>Female</option><option>Male</option><option>Other</option></select></label>
-    <label>Department <input name="department" required maxlength="60" list="depts"></label>
-    <label>Class or group <input name="class_group" required maxlength="40"></label>
-    <label class="wide">Programming languages <input name="languages" maxlength="255" placeholder="Python, Java"></label>
-    <datalist id="depts"><option>Computer Science</option><option>Information Technology</option><option>Electronics</option><option>Mechanical</option><option>Civil</option></datalist>
-    <p id="error" class="wide" role="alert"></p>
-    <div class="wide actions">
-      <button type="button" class="btn ghost" id="cancelBtn">Cancel</button>
-      <button class="btn">Save student</button>
+<!-- One dialog used for both Add and Edit -->
+<dialog id="modal" aria-labelledby="modal-title">
+  <form id="form" novalidate>
+    <h2 id="modal-title"></h2>
+    <div id="errors" role="alert"></div>
+    <div class="grid">
+      <label>First name <input name="first_name" maxlength="50" required></label>
+      <label>Last name <input name="last_name" maxlength="50" required></label>
+      <label class="wide">Email <input name="email" type="email" maxlength="120" required></label>
+      <label>Age <input name="age" type="number" min="15" max="80" required></label>
+      <label>Gender <select name="gender" required><option value="">Choose</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+      <label>Department <input name="department" maxlength="60" required></label>
+      <label>Class <input name="class_group" maxlength="40" required></label>
+      <label class="wide">Languages <input name="languages" maxlength="255" placeholder="Python, Java"></label>
+    </div>
+    <div class="actions">
+      <button id="cancel" class="btn plain" type="button">Cancel</button>
+      <button id="save" class="btn" type="submit">Save student</button>
     </div>
   </form>
 </dialog>

@@ -2,11 +2,10 @@
 {% block content %}
 <section class="hero">
   <div>
-    <h1>Every student, neatly organised.</h1>
-    <p>Add new admissions, find anyone by name, and keep departments, classes and programming skills up to date.</p>
-    <a class="btn" href="{{ url_for('students') }}">View students</a>
+    <h1>Student Management System</h1>
+    <p>Keep every student’s details in one place. Add, find, update and remove records in a few clicks.</p>
+    <a class="btn" href="/students">View students</a>
   </div>
-  <!-- Replace with your own photo in static/images if you like -->
-  <img src="{{ url_for('static', filename='images/campus.svg') }}" alt="Graduation cap resting on books">
+  <img src="{{ url_for('static', filename='images/campus.svg') }}" alt="Illustration of a college building with trees">
 </section>
 {% endblock %}
