@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Team Directory{% endblock %}
+{% block page %}directory{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <input id="dirQ" class="form-control" placeholder="Search by name, role, department, or email" aria-label="Search colleagues">
+  <select id="dirDept" class="form-select" aria-label="Filter by department"></select>
+</div>
+<div class="panel table-responsive mb-0">
+  <table class="table align-middle mb-0">
+    <thead>
+      <tr><th>Name</th><th>Department</th><th>Role</th><th>Work Email</th></tr>
+    </thead>
+    <tbody id="dirRows"></tbody>
+  </table>
+</div>
+{% endblock %}

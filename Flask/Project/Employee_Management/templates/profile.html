@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block page %}profile{% endblock %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-5">
+    <section class="panel p-3 h-100 mb-0">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Official Work Details</h2>
+        <span class="pill small">Read-only</span>
+      </div>
+      <dl class="profile-dl mb-0" id="workDetails">
+        <dt>Employee ID</dt><dd id="pfId">-</dd>
+        <dt>Name</dt><dd id="pfName">-</dd>
+        <dt>Department</dt><dd id="pfDept">-</dd>
+        <dt>Role</dt><dd id="pfRole">-</dd>
+        <dt>Joining Date</dt><dd id="pfJoin">-</dd>
+        <dt>Work Email</dt><dd id="pfEmail">-</dd>
+      </dl>
+    </section>
+  </div>
+  <div class="col-lg-7">
+    <section class="panel p-3 h-100 mb-0">
+      <h2 class="mb-3">Personal Details</h2>
+      <form id="profileForm" class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="phone">Phone Number</label>
+          <input class="form-control" id="phone" name="phone" type="tel" maxlength="20" placeholder="Enter phone number">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="emergency_contact">Emergency Contact</label>
+          <input class="form-control" id="emergency_contact" name="emergency_contact" type="text" maxlength="100" placeholder="Name &amp; phone number">
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="address">Address</label>
+          <textarea class="form-control" id="address" name="address" rows="3" maxlength="255" placeholder="Enter residential address"></textarea>
+        </div>
+        <div class="col-12">
+          <button class="btn btn-primary" type="submit">Update Personal Details</button>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

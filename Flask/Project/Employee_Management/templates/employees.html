@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Employees{% endblock %}
+{% block page %}employees{% endblock %}
+{% block content %}
+<div class="toolbar"><input id="q" class="form-control" placeholder="Search by name"><select id="dept" class="form-select"></select></div>
+<div class="panel table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Department</th><th>Designation</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+{% endblock %}

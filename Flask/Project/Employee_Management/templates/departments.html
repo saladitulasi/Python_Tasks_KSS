@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Departments{% endblock %}
+{% block page %}departments{% endblock %}
+{% block content %}
+<form id="deptForm" class="panel p-3 toolbar"><input class="form-control" name="name" placeholder="Department name" required minlength="2" maxlength="80"><input class="form-control" name="description" placeholder="Description (optional)" maxlength="255"><button class="btn btn-primary">Add department</button><button type="reset" class="btn btn-light border">Clear</button></form>
+<div class="panel table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Name</th><th>Description</th><th>Employees</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+{% endblock %}

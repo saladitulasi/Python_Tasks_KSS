@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Payroll{% endblock %}
+{% block page %}payroll{% endblock %}
+{% block content %}
+<div class="panel table-responsive mb-0">
+  <table class="table align-middle mb-0">
+    <thead>
+      <tr>
+        <th>Month/Year</th>
+        <th>Basic Pay</th>
+        <th>Allowances</th>
+        <th>Deductions</th>
+        <th>Net Pay</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="payrollRows"></tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block modals %}
+<div class="modal fade" id="payslipModal" tabindex="-1" aria-labelledby="psTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content" id="payslipPrintable">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title fs-5 mb-0" id="psTitle">Payslip</h2>
+          <small class="text-muted">WorkSync &mdash; Employee Management System</small>
+        </div>
+        <button type="button" class="btn-close no-print" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="psBody"></div>
+      <div class="modal-footer no-print">
+        <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" id="psPrint">Print Payslip</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+<form id="empForm" class="panel p-3 row g-3">
+{% for n,l,t in [('name','Full name','text'),('email','Email','email'),('phone','Phone','tel'),('designation','Designation','text'),('salary','Salary','number'),('hire_date','Hire date','date')] %}
+<div class="col-md-6"><label class="form-label" for="{{n}}">{{l}}</label><input class="form-control" id="{{n}}" name="{{n}}" type="{{t}}"
+ {% if n!='phone' and n!='hire_date' %}required{% endif %} {% if n in ['name','designation'] %}minlength="2"{% endif %} {% if n=='name' %}maxlength="100"{% elif n=='email' %}maxlength="120"{% elif n=='phone' %}maxlength="20"{% elif n=='designation' %}maxlength="80"{% elif n=='salary' %}min="0.01" step="0.01"{% endif %}></div>
+{% endfor %}
+<div class="col-md-6"><label class="form-label" for="department_id">Department</label><select class="form-select" id="department_id" name="department_id" required></select></div>
+<div class="col-12"><button class="btn btn-primary">Save employee</button> <a class="btn btn-light" href="{{ url_for('employees') }}">Cancel</a></div>
+</form>

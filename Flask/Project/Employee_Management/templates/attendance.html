@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Attendance{% endblock %}
+{% block page %}attendance{% endblock %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-lg-8">
+    <section class="panel p-3 mb-0 h-100">
+      <div class="cal-header">
+        <button type="button" class="btn btn-sm btn-light border" id="calPrev" aria-label="Previous month">&lsaquo; Prev</button>
+        <h2 id="calTitle" class="mb-0"></h2>
+        <div class="d-flex gap-1">
+          <button type="button" class="btn btn-sm btn-light border" id="calToday">Today</button>
+          <button type="button" class="btn btn-sm btn-light border" id="calNext" aria-label="Next month">Next &rsaquo;</button>
+        </div>
+      </div>
+      <div class="cal-weekdays">
+        <span class="cal-wknd-head">Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span class="cal-wknd-head">Sat</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend">
+        <span><i class="dot dot-weekend"></i>Holiday (Sat / Sun)</span>
+        <span><i class="dot dot-vacation"></i>Vacation / Leave</span>
+        <span><i class="dot dot-present"></i>Present</span>
+        <span><i class="dot dot-half"></i>Half Day</span>
+        <span><i class="dot dot-absent"></i>Absent</span>
+      </div>
+    </section>
+  </div>
+  <div class="col-lg-4">
+    <section class="panel p-3 mb-0 h-100">
+      <h2 class="mb-3">Add Vacation Day</h2>
+      <form id="vacForm" class="d-grid gap-2 mb-3">
+        <input class="form-control" type="date" name="vacation_date" required aria-label="Vacation date">
+        <input class="form-control" type="text" name="name" placeholder="Vacation name (e.g. Diwali)" required minlength="2" maxlength="100" aria-label="Vacation name">
+        <button class="btn btn-vacation" type="submit">Add vacation</button>
+      </form>
+      <div class="vac-list" id="vacList"></div>
+    </section>
+  </div>
+</div>
+
+<form id="attForm" class="panel p-3 toolbar">
+  <select class="form-select" name="employee" required></select>
+  <input class="form-control" type="date" name="date" required>
+  <select class="form-select" name="status"><option>Present</option><option>Absent</option><option>Leave</option><option>Half Day</option><option>Vacation</option></select>
+  <button class="btn btn-primary">Mark attendance</button>
+</form>
+
+<div class="toolbar">
+  <select id="fEmp" class="form-select"></select>
+  <input id="fDate" type="date" class="form-control" aria-label="Filter by date">
+  <button type="button" class="btn btn-light border" id="clearDate">Clear date</button>
+</div>
+
+<div class="panel table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Date</th><th>Employee</th><th>Status</th><th>Marked at</th></tr></thead><tbody id="rows"></tbody></table></div>
+{% endblock %}

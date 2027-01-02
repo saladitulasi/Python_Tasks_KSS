@@ -1,0 +1,118 @@
+:root{--ink:#12343b;--accent:#254899;--bg:#f2f6f5;--line:#d8e3e1;--vacation:#7c3aed;--vacation-bg:#f3e8ff;--vacation-border:#c084fc;--weekend:#b91c1c;--weekend-bg:#fee2e2;--weekend-border:#fca5a5;--bs-body-font-family:Inter,system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink)}
+h1{font-size:1.3rem;margin:0;font-weight:600}h2{font-size:1rem;font-weight:600}
+.panel{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:1rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-bottom:1rem}
+.stat{background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:1rem}
+.stat b{display:block;font-size:1.8rem;font-weight:600}
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.toolbar>.form-control,.toolbar>.form-select{flex:1 1 180px;width:auto}
+.bar{height:10px;background:var(--accent);border-radius:5px;transition:width .4s}
+.btn-primary{--bs-btn-bg:var(--accent);--bs-btn-border-color:var(--accent);--bs-btn-hover-bg:#1c3878;--bs-btn-hover-border-color:#1c3878;--bs-btn-active-bg:#1c3878;--bs-btn-disabled-bg:var(--accent)}
+th{font-weight:500;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{background:linear-gradient(135deg,#2548991a,#46A8A91a),url("../img/admin-bg.jpg") center/cover fixed no-repeat,#f4f7f9;min-height:100vh}
+body[data-role="user"]{background:linear-gradient(135deg,#46A8A914,#818cf814),url("../img/user-bg.jpg") center/cover fixed no-repeat,#f4f7f9}
+.wrap{max-width:1260px;margin:0 auto}
+.top{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:0 4px 18px #12343b14}
+.brand{display:flex;gap:.6rem;align-items:center}.brand b{display:block;line-height:1}.brand small{display:block;font-size:.7rem}
+.nav-link.active{font-weight:600;border-bottom:3px solid #254899}
+.main{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);border-radius:16px;margin-top:1.5rem;margin-bottom:1.5rem;box-shadow:0 12px 36px #12343b1f}
+.head{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;margin-bottom:1.25rem}
+.panel,.stat{border-radius:10px;box-shadow:0 2px 8px #12343b0d}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.dept{display:grid;grid-template-columns:110px 1fr 45px;gap:.8rem;align-items:center;margin:.5rem 0}
+svg text{font-size:11px;fill:#5b6578}
+.pill{background:#e4f3f3;border-radius:20px;padding:.15rem .7rem;white-space:nowrap}
+
+/* Modern Sign out button */
+.btn-signout{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .95rem;border-radius:999px;border:1px solid #f1c0c5;background:#fff5f5;color:#b42318;font-size:.875rem;font-weight:600;text-decoration:none;white-space:nowrap;transition:all .15s ease}
+.btn-signout:hover,.btn-signout:focus-visible{background:#dc2626;border-color:#dc2626;color:#fff;box-shadow:0 4px 12px #dc26262e}
+
+/* Action icon buttons (Edit / Delete) */
+.action-icons{display:inline-flex;align-items:center;gap:.35rem}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border-radius:8px;border:1px solid transparent;background:#f4f6f9;color:#475467;text-decoration:none;cursor:pointer;transition:all .15s ease}
+.icon-btn.icon-edit{color:#254899;background:#eef2ff;border-color:#dbe4ff}
+.icon-btn.icon-edit:hover{background:#254899;color:#fff;border-color:#254899}
+.icon-btn.icon-delete{color:#dc2626;background:#fef2f2;border-color:#fecaca}
+.icon-btn.icon-delete:hover{background:#dc2626;color:#fff;border-color:#dc2626}
+
+/* Attendance Calendar */
+.cal-header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px;text-align:center;font-size:.78rem;font-weight:600;color:#5b6578;text-transform:uppercase;letter-spacing:.03em}
+.cal-wknd-head{color:var(--weekend)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-day{position:relative;min-height:68px;padding:6px;border-radius:8px;border:1px solid #e2e8f0;background:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;transition:transform .1s ease,box-shadow .15s ease}
+.cal-day:hover{box-shadow:0 3px 10px #12343b18;transform:translateY(-1px)}
+.cal-day.is-empty{border-color:transparent;background:transparent;cursor:default;pointer-events:none}
+.cal-day .cal-num{font-weight:600;font-size:.86rem;line-height:1.1}
+.cal-day .cal-tag{font-size:.66rem;font-weight:600;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:4px;padding:1px 4px}
+.cal-day.is-weekend{background:var(--weekend-bg);border-color:var(--weekend-border);color:var(--weekend)}
+.cal-day.is-weekend .cal-tag{background:#fecaca;color:#991b1b}
+.cal-day.is-vacation{background:var(--vacation-bg);border-color:var(--vacation-border);color:#6b21a8}
+.cal-day.is-vacation .cal-tag{background:#e9d5ff;color:#6b21a8}
+.cal-day.is-pending{background:#fef3c7;border-color:#fcd34d;color:#92400e;border-style:dashed}
+.cal-day.is-pending .cal-tag{background:#fde68a;color:#92400e}
+.cal-day.is-weekend.is-vacation{background:linear-gradient(135deg,var(--weekend-bg) 48%,var(--vacation-bg) 52%);border-color:var(--vacation-border)}
+.cal-day.is-today{outline:2px solid var(--accent);outline-offset:-1px}
+.cal-day.is-selected{box-shadow:0 0 0 2px #0f172a;border-color:#0f172a}
+.cal-dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}
+.cal-legend{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:.85rem;padding-top:.75rem;border-top:1px solid #edf2f7;font-size:.8rem;color:#475467}
+.cal-legend span{display:inline-flex;align-items:center;gap:.35rem}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.dot-weekend{background:#dc2626}
+.dot-vacation{background:var(--vacation)}
+.dot-pending{background:#d97706}
+.dot-present{background:#16a34a}
+.dot-half{background:#f59e0b}
+.dot-absent{background:#ef4444}
+
+/* Vacation panel */
+.btn-vacation{background:var(--vacation);border-color:var(--vacation);color:#fff;font-weight:600}
+.btn-vacation:hover{background:#6d28d9;border-color:#6d28d9;color:#fff}
+.vac-list{max-height:290px;overflow-y:auto;display:flex;flex-direction:column;gap:.45rem}
+.vac-item{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem .65rem;border-radius:8px;background:var(--vacation-bg);border:1px solid var(--vacation-border);color:#581c87;font-size:.85rem}
+.vac-item small{display:block;color:#7e22ce;font-size:.74rem}
+
+/* Attendance status pills */
+.status-pill{display:inline-block;border-radius:999px;padding:.18rem .68rem;font-size:.8rem;font-weight:600;white-space:nowrap}
+.status-present{background:#dcfce7;color:#166534}
+.status-absent{background:#fee2e2;color:#991b1b}
+.status-leave,.status-vacation{background:var(--vacation-bg);color:#6b21a8}
+.status-half-day{background:#fef3c7;color:#92400e}
+.status-pending{background:#fef3c7;color:#92400e}
+.status-approved{background:#dcfce7;color:#166534}
+.status-rejected{background:#fee2e2;color:#991b1b}
+
+/* User Portal helpers */
+.checkin-box{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.announcements{display:flex;flex-direction:column;gap:.75rem}
+.ann-item{padding:.85rem 1rem;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc}
+.ann-item h3{font-size:.95rem;font-weight:600;margin:0 0 .25rem;color:#0f172a}
+.ann-item p{margin:0 0 .35rem;font-size:.88rem;color:#475467;line-height:1.5}
+.ann-item small{color:#64748b;font-size:.76rem}
+.profile-dl{display:grid;grid-template-columns:130px 1fr;gap:.65rem .85rem;font-size:.92rem}
+.profile-dl dt{color:#64748b;font-weight:500}
+.profile-dl dd{margin:0;font-weight:600;color:#0f172a;word-break:break-word}
+.payslip-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.payslip-box{border:1px solid #e2e8f0;border-radius:8px;padding:.85rem}
+.payslip-box h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.03em;color:#64748b;margin:0 0 .5rem}
+.payslip-row{display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px dashed #e2e8f0;font-size:.92rem}
+.payslip-row:last-child{border-bottom:0}
+.payslip-net{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding:.85rem 1rem;border-radius:8px;background:#eef2ff;border:1px solid #c7d2fe;color:#1e3a8a;font-size:1.05rem;font-weight:700}
+
+@media(max-width:576px){
+  .cal-day{min-height:52px;padding:4px}
+  .cal-day .cal-tag{font-size:.58rem}
+  .profile-dl{grid-template-columns:1fr}
+  .payslip-grid{grid-template-columns:1fr}
+}
+@media print{
+  .navbar,.head a,.toolbar,.no-print{display:none!important}
+  .main{margin:0;box-shadow:none}
+  body.printing-payslip .main,body.printing-payslip .modal-backdrop{display:none!important}
+  body.printing-payslip #payslipModal{position:static!important;display:block!important;opacity:1!important}
+  body.printing-payslip #payslipModal .modal-dialog{max-width:100%!important;margin:0!important}
+  body.printing-payslip #payslipModal .modal-content{border:0!important;box-shadow:none!important}
+}

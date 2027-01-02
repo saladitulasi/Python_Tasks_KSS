@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Leave Requests{% endblock %}
+{% block page %}leave_requests{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <select id="leaveStatusFilter" class="form-select" aria-label="Filter by status">
+    <option value="">All requests</option>
+    <option value="Pending">Pending</option>
+    <option value="Approved">Approved</option>
+    <option value="Rejected">Rejected</option>
+  </select>
+  <button type="button" class="btn btn-light border" id="refreshLeaves">Refresh</button>
+</div>
+<div class="panel table-responsive mb-0">
+  <table class="table align-middle mb-0">
+    <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Department</th>
+        <th>Leave Type</th>
+        <th>Dates</th>
+        <th>Days</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="adminLeaveRows"></tbody>
+  </table>
+</div>
+{% endblock %}

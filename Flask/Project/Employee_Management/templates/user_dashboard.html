@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page %}user_dashboard{% endblock %}
+{% block head %}
+<div class="head">
+  <div>
+    <h1>Dashboard</h1>
+    <span id="pDate" class="text-muted small"></span>
+  </div>
+  <div class="checkin-box">
+    <span id="checkStatus" class="text-muted small">Loading status...</span>
+    <button type="button" class="btn btn-primary" id="checkBtn" disabled>Check In</button>
+  </div>
+</div>
+{% endblock %}
+{% block content %}
+<div class="stats" id="pStats"></div>
+<div class="row g-3">
+  <div class="col-lg-8">
+    <section class="panel p-3 mb-0">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Company Announcements</h2>
+        <span class="pill small">Read-only</span>
+      </div>
+      <div id="announcements" class="announcements"></div>
+    </section>
+  </div>
+  <div class="col-lg-4">
+    <section class="panel p-3 mb-0">
+      <h2 class="mb-3">Today's Attendance</h2>
+      <div id="todaySummary" class="small text-muted">Loading...</div>
+      <hr>
+      <div class="quick">
+        <a class="btn btn-light border" href="{{ url_for('profile') }}">My Profile</a>
+        <a class="btn btn-light border" href="{{ url_for('attendance_leaves') }}">Apply Leave</a>
+        <a class="btn btn-light border" href="{{ url_for('payroll') }}">Payroll</a>
+        <a class="btn btn-light border" href="{{ url_for('directory') }}">Directory</a>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
